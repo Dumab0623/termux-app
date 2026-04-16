@@ -62,7 +62,7 @@ android {
 
         externalNativeBuild {
             ndkBuild {
-                cFlags "-std=c11", "-Wall", "-Wextra", "-Werror", "-Os", "-fno-stack-protector", "-Wl,--gc-sections"
+                cFlags "-std=c11", "-Wall", "-Wextra", "-Werror", "-Os", "-fstack-protector-strong", "-Wl,--gc-sections"
             }
         }
 
@@ -81,8 +81,8 @@ android {
         debug {
             storeFile file('testkey_untrusted.jks')
             keyAlias 'alias'
-            storePassword 'xrj45yWGLbsO7W0v'
-            keyPassword 'xrj45yWGLbsO7W0v'
+            storePassword System.getenv("TERMUX_KEYSTORE_PASSWORD") ?: 'xrj45yWGLbsO7W0v'
+            keyPassword System.getenv("TERMUX_KEY_PASSWORD") ?: 'xrj45yWGLbsO7W0v'
         }
     }
 
