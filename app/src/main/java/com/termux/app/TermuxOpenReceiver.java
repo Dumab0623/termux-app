@@ -137,6 +137,17 @@ public class TermuxOpenReceiver extends BroadcastReceiver {
         public Cursor query(@NonNull Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder) {
             File file = new File(uri.getPath());
 
+            // Validate that the file path is within allowed directories
+            try {
+                String path = file.getCanonicalPath();
+                String storagePath = Environment.getExternalStorageDirectory().getCanonicalPath();
+                if (!(path.startsWith(TermuxConstants.TERMUX_FILES_DIR_PATH) || path.startsWith(storagePath))) {
+                    throw new IllegalArgumentException("Invalid path: " + path);
+                }
+            } catch (IOException e) {
+                throw new IllegalArgumentException(e);
+            }
+
             if (projection == null) {
                 projection = new String[]{
                     MediaStore.MediaColumns.DISPLAY_NAME,
